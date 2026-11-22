@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
@@ -9,7 +9,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { getDict, isLocale, locales, siteUrl } from "@/lib/i18n";
 import "../globals.css";
 
-const font = Manrope({
+const font = Poppins({
   subsets: ["latin", "latin-ext"],
   weight: ["300", "400", "500", "600"],
   display: "swap",
