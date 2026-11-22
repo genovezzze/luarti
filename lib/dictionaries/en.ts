@@ -153,7 +153,7 @@ export const en = {
     eyebrow: "About me",
     name: "Artemijs Lučins",
     role: "Founder of LUARTI and Shadowy",
-    title: "Hi, I’m Artemijs.",
+    title: "I make work visible and simple.",
     lead: "I build platforms, automations and websites for companies in Latvia. I work with you directly, without managers in between, and use AI so the result comes faster and costs less.",
     whyTitle: "Why I do this",
     why: [

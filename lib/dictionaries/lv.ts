@@ -155,7 +155,7 @@ export const lv: typeof en = {
     eyebrow: "Par mani",
     name: "Artemijs Lučins",
     role: "LUARTI un Shadowy dibinātājs",
-    title: "Sveiki, es esmu Artemijs.",
+    title: "Es padaru darbu redzamu un vienkāršu.",
     lead: "Es veidoju platformas, automatizācijas un mājaslapas uzņēmumiem Latvijā. Strādāju ar jums tieši bez starpniekiem un izmantoju AI, lai rezultāts būtu ātrāks un lētāks.",
     whyTitle: "Kāpēc es to daru",
     why: [
