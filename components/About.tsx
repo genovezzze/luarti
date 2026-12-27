@@ -7,31 +7,29 @@ import { ArrowRight, Tick } from "./Icons";
 
 type Props = { locale: Locale; dict: Dict["about"]; page?: boolean };
 
-/** Put the portrait at public/images/about/artemijs-forum.jpg - it is picked up automatically. */
-const PHOTO = "/images/about/artemijs-forum.jpg";
-const hasPhoto = () => fs.existsSync(path.join(process.cwd(), "public", PHOTO));
+/** A founder's photo is shown only if the file exists in public/ (otherwise initials). */
+const hasPhoto = (src: string) => !!src && fs.existsSync(path.join(process.cwd(), "public", src));
 
 export function About({ locale, dict, page = false }: Props) {
-  const photo = hasPhoto();
-  const initials = dict.name
-    .split(" ")
-    .map((w) => w[0])
-    .join("");
-
   return (
     <section className={`section ${page ? "page-top" : ""}`} id="about">
       <div className="container">
         <div className="about">
-          <div className="about__side">
-            <div className="about__photo" data-reveal>
-              {photo ? (
-                <Image src={PHOTO} alt={dict.photoAlt} fill priority={page} sizes="(max-width: 900px) 100vw, 420px" />
-              ) : (
-                <span className="about__initials" aria-label={dict.photoAlt}>{initials}</span>
-              )}
-            </div>
-            <p className="about__name">{dict.name}</p>
-            <p className="about__role">{dict.role}</p>
+          <div className="about__side about__team">
+            {dict.team.map((m, i) => (
+              <div key={m.name} className="about__person" data-reveal>
+                <div className="about__photo">
+                  {hasPhoto(m.photo) ? (
+                    <Image src={m.photo} alt={m.name} fill priority={page && i === 0} sizes="(max-width: 900px) 50vw, 220px" />
+                  ) : (
+                    <span className="about__initials" aria-label={m.name}>{m.initials}</span>
+                  )}
+                </div>
+                <p className="about__name">{m.name}</p>
+                <p className="about__role">{m.role}</p>
+                <p className="about__person-text">{m.text}</p>
+              </div>
+            ))}
           </div>
 
           <div className="about__main">

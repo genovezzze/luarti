@@ -17,7 +17,7 @@ export function Pricing({ locale, dict }: Props) {
 
         <div className="pricing">
           {dict.plans.map((p, i) => {
-            const featured = p.id === "platform";
+            const featured = p.id === "audit";
             return (
               <article key={p.id} className={`plan ${featured ? "plan--featured" : ""}`} data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
                 <div className="plan__top">
@@ -25,7 +25,10 @@ export function Pricing({ locale, dict }: Props) {
                   {featured && <span className="plan__badge">{dict.popular}</span>}
                 </div>
                 <div className="plan__price">
-                  {p.price ? (
+                  {p.price && !/\d/.test(p.price) ? (
+                    /* A word instead of an amount ("Free") */
+                    <span className="plan__amount plan__amount--text">{p.price}</span>
+                  ) : p.price ? (
                     <>
                       {/* A range ("€299-500") is shown as is, without "from" */}
                       {!p.price.includes("-") && <span className="plan__from">{dict.from}</span>}

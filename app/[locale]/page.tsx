@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ApproachSlider } from "@/components/ApproachSlider";
 import { CaseCard } from "@/components/CaseCard";
 import { CtaBand } from "@/components/CtaBand";
+import { Difference } from "@/components/Difference";
 import { HeroScene } from "@/components/HeroScene";
 import { ArrowRight } from "@/components/Icons";
 import { Pricing } from "@/components/Pricing";
@@ -24,6 +25,8 @@ export default async function HomePage({ params }: Props) {
       <HeroScene title={d.hero.title} dict={d.scene} locale={locale} />
 
       <ProblemSection dict={d.problem} href={`${home}/contact`} />
+
+      <Difference dict={d.difference} />
 
       {/* WORK */}
       <section className="section" id="work">

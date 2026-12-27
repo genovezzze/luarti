@@ -7,7 +7,7 @@ import { ArrowRight } from "./Icons";
 type Props = { locale: Locale; dict: Dict["contact"]["form"] };
 type Status = "idle" | "sending" | "success" | "error";
 
-const packageIds = ["", "website", "automation", "telegram", "platform"];
+const packageIds = ["", "audit", "automation", "software", "support", "website"];
 
 export function ContactForm({ locale, dict }: Props) {
   const [status, setStatus] = useState<Status>("idle");
