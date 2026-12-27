@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -56,11 +57,9 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale} className={font.variable} suppressHydrationWarning>
       <head>
         {/* Hide animated text until it is split - avoids a flash before motion starts */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("at-js")`,
-          }}
-        />
+        <Script id="at-js" strategy="beforeInteractive">
+          {`if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("at-js")`}
+        </Script>
       </head>
       <body>
         <Header locale={locale} dict={dict.nav} />
